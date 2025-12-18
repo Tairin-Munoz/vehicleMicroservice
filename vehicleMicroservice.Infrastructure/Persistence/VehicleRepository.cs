@@ -28,18 +28,20 @@ public class VehicleRepository : IVehicleRepository
         return await connection.QuerySingleOrDefaultAsync<Vehicle>(query, new { id });
     }
 
-    public async Task<IEnumerable<Vehicle>> GetByOwnerIdAsync(int ownerId)
-    {
-        await using var connection = _dbConnectionFactory.CreateConnection();
-        const string query = "SELECT * FROM fn_get_vehicles_by_owner_id(@owner_id)";
-        return await connection.QueryAsync<Vehicle>(query, new { owner_id = ownerId });
-    }
-
     public async Task<bool> CreateAsync(Vehicle vehicle, int userId)
     {
         await using var connection = _dbConnectionFactory.CreateConnection();
 
-        const string query = "SELECT fn_insert_vehicle(@owner_id, @plate, @model_id, @year, @color, @type, @created_by_user_id)";
+        const string query = @"SELECT fn_insert_vehicle(
+            @owner_id,
+            @plate,
+            @model_id,
+            @year,
+            @color,
+            @type,
+            @created_by_user_id
+        )";
+
         var parameters = new
         {
             owner_id = vehicle.OwnerId,
@@ -60,7 +62,17 @@ public class VehicleRepository : IVehicleRepository
     {
         await using var connection = _dbConnectionFactory.CreateConnection();
 
-        const string query = "SELECT fn_update_vehicle(@id, @owner_id, @plate, @model_id, @year, @color, @type, @modified_by_user_id)";
+        const string query = @"SELECT fn_update_vehicle(
+            @id,
+            @owner_id,
+            @plate,
+            @model_id,
+            @year,
+            @color,
+            @type,
+            @modified_by_user_id
+        )";
+
         var parameters = new
         {
             id = vehicle.Id,
@@ -81,7 +93,12 @@ public class VehicleRepository : IVehicleRepository
         await using var connection = _dbConnectionFactory.CreateConnection();
 
         const string query = "SELECT fn_soft_delete_vehicle(@id, @modified_by_user_id)";
-        var parameters = new { id, modified_by_user_id = userId };
+
+        var parameters = new
+        {
+            id,
+            modified_by_user_id = userId
+        };
 
         return await connection.ExecuteScalarAsync<bool>(query, parameters);
     }

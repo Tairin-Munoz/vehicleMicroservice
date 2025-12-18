@@ -3,7 +3,8 @@ using Microsoft.AspNetCore.Mvc;
 using vehicleMicroservice.Application.Services;
 using vehicleMicroservice.Domain.Entities;
 using vehicleMicroservice.Domain.Services;
-using vehicleMicroserviceAPI.DTOs;
+using vehicleMicroservice.API.DTOs;
+
 
 namespace vehicleMicroserviceAPI.Controllers;
 
@@ -79,14 +80,6 @@ public class VehicleController : ControllerBase
         return Ok(vehicle);
     }
 
-    // [Authorize(Roles = "Manager,CEO")]
-    [HttpGet("owner/{ownerId:int}")]
-    [ProducesResponseType(typeof(IEnumerable<Vehicle>), StatusCodes.Status200OK)]
-    public async Task<IActionResult> GetByOwnerId(int ownerId)
-    {
-        var vehicles = await _vehicleService.GetByOwnerId(ownerId);
-        return Ok(vehicles);
-    }
 
     // [Authorize(Roles = "CEO")]
     [HttpPut("{id:int}")]

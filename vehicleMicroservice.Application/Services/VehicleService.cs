@@ -14,7 +14,7 @@ public class VehicleService
 
     public Task<IEnumerable<Vehicle>> GetAll() => _repository.GetAllAsync();
     public Task<Vehicle?> GetById(int id) => _repository.GetByIdAsync(id);
-    public Task<IEnumerable<Vehicle>> GetByOwnerId(int ownerId) => _repository.GetByOwnerIdAsync(ownerId);
+    
 
     public Task<bool> Create(Vehicle vehicle, int userId) => _repository.CreateAsync(vehicle, userId);
     public Task<bool> Update(Vehicle vehicle, int userId) => _repository.UpdateAsync(vehicle, userId);
